@@ -32,15 +32,15 @@ Create files:
 
 .2 Create simple Webapp
 -
-- fill .env with tennant/client id, redirect_uri and Client secret (next step)
-- Register the app in entraID -> new registration (single tennant, App ID (Client), Directory ID (Tenant)
+- Register the app in entraID -> new registration (single tennant, App ID (Client), Directory ID (Tenant), create a Client Secret.
+- fill webapp's ```.env``` with tennant/client id, redirect_uri and Client secret
 - In App Registration: Certificates & Secrets -> New Client secret (Will transition to Certificates later) -> copy value into .env
     
 Create server.js with routes:
 
     /login (starts auth request)
     /auth/callback (handles redirect with code/state)
-    /me (shows basic info)
+    /me (shows basic info after successful auth)
 
 Should generate and store:
 
@@ -59,8 +59,8 @@ Minimal flow:
 
 Use Microsoft endpoints derived from:
 
-        authorization: https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize (common modern endpoint)
-        token: https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token
+	authorization: https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize (common modern endpoint)
+    token: https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token
 
 .3 Test the architecture step by step
 -

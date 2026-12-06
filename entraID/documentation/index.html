@@ -16,16 +16,25 @@
         <h1>Authentication Flow</h1>
 
         <p>
-            Interactive documentation of the authentication
-            process between the browser, Web-app, and
-            Microsoft Entra ID.
+            This website is to test different types
+            of interactive diagrams for technical documentation.
+            <br>
+            <ul>
+              <li>embedded svg navigated by viewbox and highlighting
+                using javascript and css functionality</li>
+              <li>embedded svg designed with data/action fields for hiding 
+                and showing certain elements</li>
+            </ul>
         </p>
-        <section class="diagram-section">
+        <section class="nav-diagram-section">
 
-          <h2>Authentication Architecture</h2>
-
+          <h2>Entra ID Authentication Architecture</h2>
+          <p>
+              SVG loaded as an object and accessed by 
+              javascript via object-id. SVG contains data-cell-id for elements 
+              that are highlighted at certain steps.
+          </p>
           <div class="diagram-viewport" id="diagram-container">
-            <!-- Our SVG diagram will go here Auth-flow-diagram-base.svg-->
             <object
               id="diagram"
               type="image/svg+xml"
@@ -34,23 +43,38 @@
               height="100%">
             </object>
           </div>
-      <div class="diagram-toolbar">
+        <div class="diagram-toolbar">
 
-      <button id="previous-btn" type="button">
-       ◀ Previous
-      </button>
+        <button id="previous-btn" type="button">
+         ◀ Previous
+        </button>
 
-      <button id="next-btn" type="button">
-        Next ▶
-      </button>
+        <button id="next-btn" type="button">
+          Next ▶
+        </button>
 
-      <button id="show-all-btn" type="button">
-        Show All
-      </button>
+        <button id="show-all-btn" type="button">
+          Show All
+        </button>
 
-    </div>
-
-        </section>
+        </div>
+    </section>
+    <section class="action-diagram-section">
+      <h2>Entra ID Authentication Architecture</h2>
+          <p>
+              Interactive svg embeded as html
+              exported from drawio enabled with
+              interactive viewer options and loaded as an iframe
+          </p>
+         <div class="actionable-svg">
+          <iframe
+             src="diagrams/Auth-flow-diagram.drawio.html"
+             width="100%"
+             height="600"
+             style="border: none;"
+             title="Interactive diagram">
+          </iframe>
+         </div>
 
     </main>
 <script src="js/diagram-navigation.js"></script>

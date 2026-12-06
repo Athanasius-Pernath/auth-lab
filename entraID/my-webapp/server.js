@@ -55,8 +55,11 @@ app.get('/auth/callback', async (req, res) => {
     const { data } = await axios.post(TOKEN_URL, body, {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     });
+    console.log("test------------------------------------------------")
     console.log( "Received response from entraID:\n %s", data );
     res.cookie('id_token', data.id_token, { httpOnly: true });
+    console.log("test-------------\n", res);
+    console.dir(res, {depth: null, colors: true});
     res.redirect('/me');
   } catch (err) {
     const detail = err.response?.data ?? err.message;
