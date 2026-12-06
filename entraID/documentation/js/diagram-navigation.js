@@ -6,44 +6,67 @@ const svgObject = document.getElementById("diagram");
 svgObject.addEventListener("load", function () {
 
     const svgDocument = svgObject.contentDocument;
-
+    
     diagram = svgDocument.documentElement;
     overview = diagram
         .getAttribute("viewBox")
         .split(/[\s,]+/)
         .map(Number); 
 
+    const style = svgObject.contentDocument.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "style"
+    );
+    style.textContent = `
+      .vintage-highlight path,
+      .vintage-highlight rect,
+      .vintage-highlight line,
+      .vintage-highlight polyline {
+          stroke: #a66b2b !important;
+          stroke-width: 2.5px !important;
+      }
+  `;
+   diagram.appendChild(style);
+    
     // We can now manipulate the SVG's viewBox.
 });
 
 const steps = [
     {
-        name: "Browser",
-        viewBox: [0, 0, 500, 300]
+        name: "FirstRequest",
+        viewBox: [200, 0, 500, 300],
+        highlight: ["hlStep1Arrow", "hlStep1CodeBox"]
     },
     {
-        name: "Node.js",
-        viewBox: [500, 0, 500, 300]
+        name: "RedirectToLogin",
+        viewBox: [200, 100, 700, 200],
+        highlight: ["hlStep2Arrow", "hlStep2Text", "hlStep2CodeBox"]
     },
     {
-        name: "CodeStep1",
-        viewBox: [800, 0, 500, 300]
+        name: "LoginRedirectToEntra",
+        viewBox: [200, 150, 500, 400],
+        highlight: ["hlStep3Arrow", "hlStep3Cookies"]
+    },
+    {
+        name: "RedirectToEntra",
+        viewBox: [800, 200, 500, 300],
+        highlight: []
     }
 ];
-let currentStep = 0;
+let currentStep = steps.length - 1;
 function showStep(index) {
-
     const step = steps[index];
-
     animateViewBox(step.viewBox);
+    highlightElements(step.highlight);
 }
 function showAll() {
       animateViewBox(overview);
+      highlightElements([]);
 }
 const nextButton = document.getElementById("next-btn");
 nextButton.addEventListener("click", function () {
 
-    if (currentStep == steps.length -1 ) {
+    if (currentStep == steps.length - 1 ) {
 
         currentStep = 0;
     } else {
@@ -74,11 +97,11 @@ function easeInOut(t) {
 
 
 function animateViewBox(targetViewBox) {
-
+    let animationFrameId = null;
     // Cancel an animation that is already running.
-    //if (animationFrameId !== null) {
-    //    cancelAnimationFrame(animationFrameId);
-    //}
+    if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+    }
 
     // Read the current camera position.
     const startViewBox = diagram
@@ -130,4 +153,36 @@ function animateViewBox(targetViewBox) {
     }
 
     animationFrameId = requestAnimationFrame(animate);
+}
+// for svgs that dont fill page -> better to export it correctly
+function zoomViewBox(viewBox, zoomFactor) {
+    const [x, y, width, height] = viewBox;
+
+    const newWidth = width / zoomFactor;
+    const newHeight = height / zoomFactor;
+
+    return [
+        x + (width - newWidth) / 2,
+        y + (height - newHeight) / 2,
+        newWidth,
+        newHeight
+    ];
+}
+// Highlight relevant svg elements by id
+function highlightElements(elementIds) {
+    const svgDoc = diagram.ownerDocument;
+    // Remove previous highlights
+    svgDoc.querySelectorAll(".vintage-highlight")
+        .forEach(el => el.classList.remove("vintage-highlight"));
+
+    // Highlight selected elements
+    for (const id of elementIds) {
+        const element = svgDoc.querySelector(
+            `[data-cell-id="${id}"]`
+        );
+
+        if (element) {
+            element.classList.add("vintage-highlight");
+        }
+    }
 }

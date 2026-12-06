@@ -1,5 +1,4 @@
 ## 1. Overview [learn module](https://learn.microsoft.com/en-us/training/modules/intro-to-azure-ad/2-overview)
-Eyes  email physical aspect of cybersecurity wireless signal analysis mesh nodes for crisis communication etc
 - Azure: Everything cloud from Microsoft. Services like (VM, website, DB... integrated cloud applications)
 - Microsoft Entra Application Proxy can be used to have on-premise apps represented as a cloud service allowing remote access
 - Entra ID formerly Azure Active Directory (aad): cloud identity management system, allowing users access to external resources (Azure services, MS 365) and internal resources like the companys codebase/software tools. Structured by tenant per organization.
