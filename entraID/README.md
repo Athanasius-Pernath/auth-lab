@@ -1,4 +1,6 @@
-Instructions for using EntraID as Identity and Authentication Management service
+# Instructions for using EntraID as Identity and Authentication Management service
+
+
 Documentation/Specififcation: [Entra_ID resources](entra-resources.md)
 .0 Requirements
 ---------------
@@ -27,7 +29,7 @@ Create files:
 
 .1 Sign up for Entra ID or Azure products. 
 -
-- Use Azure free Account 90 days trial. (Student does not provide EntraID)
+- Use Azure free Account 90 days trial. (Student Account does not provide EntraID)
 - Create Tenant and users: 
 
 .2 Create simple Webapp
