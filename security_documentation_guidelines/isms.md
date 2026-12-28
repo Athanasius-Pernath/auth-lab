@@ -1,0 +1,11 @@
+# Information Security Management System
+
+| Document | ISO 27001:2022 clause | Example |
+|---|---|---|
+| ISMS scope statement | 4.3 | This ISMS covers the design, development, and hosting of the company’s SaaS platform, including the Vilnius and London offices, the AWS eu-west-1 production environment, and all employees and contractors with access to production systems or customer data. It excludes the corporate marketing site and HR systems, which sit outside the certification boundary and hold no customer data. |
+| Information security policy | 5.2 | Access to production systems and customer data is granted only on documented business need, using named individual accounts, and is revoked within one business day of a role change or termination. Approved by top management as part of the policy’s annual review. |
+| Risk register entry | 6.1.2 | Risk: a departing employee’s SaaS account access is not revoked before their last working day, allowing continued access to customer data (ref. RR-014). Likelihood: medium. Impact: high. Owner: Head of IT. Treatment: modify, via automated deprovisioning triggered by the HR offboarding workflow, with a manual checklist as an interim control. |
+| Statement of Applicability row | 6.1.3 | Control A.5.18, Access rights. Status: included. Justification: included because the risk register (RR-014) identifies unrevoked leaver access as a medium-likelihood, high-impact risk; this control is the primary treatment, delivered through the offboarding workflow and quarterly access reviews. |
+| ISMS objective | 6.2 | Reduce the average time to revoke a departing employee’s system access from an unmanaged process today to within one business day by the end of Q3, owned by the Head of IT and measured from the offboarding workflow’s audit log. |
+| Internal audit finding | 9.2 | Finding: the Q2 review of finance shared-drive access was completed six weeks late, and one leaver’s account remained active for 11 days after termination, against the one-business-day requirement in the access control policy. Corrective action: reassign the quarterly review to a named owner with a calendar reminder, and add an automated alert when a termination record has no matching deprovisioning ticket within 24 hours. |
+
