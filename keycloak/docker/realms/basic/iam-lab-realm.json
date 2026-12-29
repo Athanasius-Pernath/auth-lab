@@ -23,7 +23,7 @@
       "protocol": "openid-connect",
       "publicClient": false,
       "clientAuthenticatorType": "client-secret",
-      "secret": "${LAB_CLIENT_SECRET}",
+      "secret": "${CLIENT_SECRET}",
 
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,

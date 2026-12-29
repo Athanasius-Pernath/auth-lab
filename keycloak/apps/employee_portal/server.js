@@ -8,7 +8,7 @@ const PORT = 3000;
 const config = await oidc.discovery(
     new URL(process.env.OIDC_ISSUER),
     process.env.OIDC_CLIENT_ID,
-    process.env.LAB_CLIENT_SECRET,
+    process.env.CLIENT_SECRET,
     undefined,
     {
         execute: [
