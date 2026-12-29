@@ -29,19 +29,37 @@
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
-
       "redirectUris": [
-        "http://localhost:3000/callback"
+          "${OIDC_REDIRECT_URI}"
       ],
-
       "webOrigins": [
-        "http://localhost:3000"
+          "${PORTAL_ORIGIN}"
       ],
-
       "attributes": {
         "pkce.code.challenge.method": "S256"
       }
-    }
+    },
+    {
+      "clientId": "vuln-portal",
+      "name": "Vulnerable Portal",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${VULN_CLIENT_SECRET}",
+
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+          "${REGISTERED_PORTAL_CALLBACK}"
+      ],
+      "webOrigins": [
+          "${VULN_PORTAL_ORIGIN}"
+      ]
+  }
+
   ],
 
   "users": [

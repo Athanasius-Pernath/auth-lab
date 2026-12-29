@@ -12,12 +12,17 @@ services:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: ${LAB_ADMIN_PASSWORD}
       LAB_CLIENT_SECRET: ${LAB_CLIENT_SECRET}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI}
+      VULN_CLIENT_SECRET: ${VULN_CLIENT_SECRET}
+      REGISTERED_PORTAL_CALLBACK: ${REGISTERED_PORTAL_CALLBACK}
+      PORTAL_ORIGIN: ${PORTAL_ORIGIN}
+      VULN_PORTAL_ORIGIN: ${VULN_PORTAL_ORIGIN}
 
     ports:
       - "127.0.0.1:8081:8080"
 
     volumes:
-      - ./realms/basic:/opt/keycloak/data/import:ro
+      - ../realms/basic:/opt/keycloak/data/import:ro
       - keycloak-data:/opt/keycloak/data
 
 volumes:

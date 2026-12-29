@@ -5,10 +5,10 @@ import * as oidc from "openid-client";
 const app = express();
 
 const config = await oidc.discovery(
-    new URL(process.env.OIDC_ISSUER),
+    new URL(process.env.VULN_OIDC_ISSUER),
     process.env.VULN_CLIENT_ID,
     process.env.VULN_CLIENT_SECRET,
-    undefined,
+    oidc.ClientSecretBasic(process.env.VULN_CLIENT_SECRET),
     {
         execute: [
             oidc.allowInsecureRequests,
@@ -50,6 +50,11 @@ app.get("/login", (req, res) => {
 
 app.get("/callback", async (req, res) => {
     try {
+        console.log({
+            pendingAuthentication: !!req.session.oidc,
+            authorizationCodePresent: !!req.query.code,
+            statePresent: !!req.query.state
+        });
         const callbackUrl = new URL(
             req.originalUrl,
             process.env.VULN_REDIRECT_URI
@@ -75,6 +80,7 @@ app.get("/callback", async (req, res) => {
         });
 
     } catch (error) {
+        console.error(error.code, error.message);
         res.status(400).send("Authentication failed");
     }
 });
