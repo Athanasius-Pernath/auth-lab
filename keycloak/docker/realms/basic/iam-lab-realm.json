@@ -1,0 +1,90 @@
+{
+  "realm": "iam-lab",
+  "displayName": "IAM Security Lab",
+  "enabled": true,
+  "registrationAllowed": false,
+
+  "roles": {
+    "realm": [
+      {
+        "name": "employee"
+      },
+      {
+        "name": "admin"
+      }
+    ]
+  },
+
+  "clients": [
+    {
+      "clientId": "employee-portal",
+      "name": "Employee Portal",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${LAB_CLIENT_SECRET}",
+
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+
+      "redirectUris": [
+        "http://localhost:3000/callback"
+      ],
+
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+
+  "users": [
+    {
+      "username": "alice",
+      "firstName": "Alice",
+      "lastName": "Employee",
+      "email": "alice@example.test",
+      "emailVerified": true,
+      "enabled": true,
+
+      "credentials": [
+        {
+          "type": "password",
+          "value": "AliceLab123!",
+          "temporary": false
+        }
+      ],
+
+      "realmRoles": [
+        "employee"
+      ]
+    },
+    {
+      "username": "bob",
+      "firstName": "Bob",
+      "lastName": "Administrator",
+      "email": "bob@example.test",
+      "emailVerified": true,
+      "enabled": true,
+
+      "credentials": [
+        {
+          "type": "password",
+          "value": "BobLab123!",
+          "temporary": false
+        }
+      ],
+
+      "realmRoles": [
+        "employee",
+        "admin"
+      ]
+    }
+  ]
+}

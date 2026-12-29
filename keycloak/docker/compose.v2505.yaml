@@ -1,0 +1,25 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.5
+    container_name: keycloak-v2505
+
+    command:
+      - start-dev
+      - --import-realm
+      - --hostname=http://localhost:8081
+
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: ${LAB_ADMIN_PASSWORD}
+      LAB_CLIENT_SECRET: ${LAB_CLIENT_SECRET}
+
+    ports:
+      - "127.0.0.1:8081:8080"
+
+    volumes:
+      - ./realms/basic:/opt/keycloak/data/import:ro
+      - keycloak-data:/opt/keycloak/data
+
+volumes:
+  keycloak-data:
+
