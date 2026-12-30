@@ -1,11 +1,13 @@
 # auth-lab
 Testing and comparing different authentication services.
 
-Entra ID Documentation:
-(github pages is looking for docs folder by default - created symlink)
-https://athanasius-pernath.github.io/auth-lab/
+- [Keycloak](keycloak/README.md)
 
-Practicing Technical documentation methodologies, style and diagrams for architectural overview or incident reports.
+- [Entra ID](entraID/README.md)
+
+- security_documentation_guidelines contains some structure for security reporting and ISMS usage. 
+
+- Some prototyping of interactive architectural/protocol diagrams is hosted on https://athanasius-pernath.github.io/auth-lab/
 
 
 
